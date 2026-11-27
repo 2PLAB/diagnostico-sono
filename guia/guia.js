@@ -6,7 +6,7 @@
 
 // Endereço do Apps Script publicado (App da Web), terminando em /exec.
 // Enquanto estiver vazio, o quiz funciona, mas não salva na planilha nem envia e-mail.
-window.CS_SCRIPT_URL = '';
+window.CS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxQaXSUJtEBL2XwYutR1dZrwRSmcgDyjCAldXC1bl3N-NCOr2VWvsNfwNC_2N2pCRDN/exec';
 
 (function () {
   // Endereço do quiz do Pinterest
