@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sair da lista · Controle o Sono</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/guia/estilo.css">
+</head>
+<body data-tema="sair">
+<header class="top"><div class="wrap"><span class="brand">CONTROLE O SONO</span></div></header>
+<main class="wrap" style="text-align:center;padding-top:50px;padding-bottom:60px">
+  <h1 id="s-titulo" style="font-size:28px">Removendo seu e-mail…</h1>
+  <p class="lead" id="s-texto">Só um instante.</p>
+</main>
+<script src="/guia/guia.js"></script>
+<script>
+  (function () {
+    var id = new URLSearchParams(window.location.search).get('id');
+    var titulo = document.getElementById('s-titulo'), texto = document.getElementById('s-texto');
+    if (!id || !window.CS_SCRIPT_URL) {
+      titulo.textContent = 'Link inválido';
+      texto.textContent = 'Se quiser sair da lista, responda qualquer e-mail nosso com a palavra "sair".';
+      return;
+    }
+    function pronto() {
+      titulo.textContent = 'Pronto, você saiu da lista';
+      texto.textContent = 'Você não vai mais receber nossos e-mails. Se mudar de ideia, é só fazer o teste do perfil de sono de novo.';
+    }
+    fetch(window.CS_SCRIPT_URL + '?sair=' + encodeURIComponent(id), { mode: 'no-cors' }).then(pronto).catch(pronto);
+  })();
+</script>
+</body>
+</html>
