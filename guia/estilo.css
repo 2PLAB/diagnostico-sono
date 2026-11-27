@@ -15,7 +15,8 @@ header.top .wrap{display:flex;align-items:center;justify-content:space-between}
 .tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);background:#FBF1E2;padding:6px 12px;border-radius:999px}
 h1{font-size:34px;line-height:1.2;font-weight:800;margin:16px 0 14px;letter-spacing:-.01em}
 .lead{font-size:19px;color:var(--muted);margin:0 0 24px}
-.hero-img{width:100%;border-radius:18px;display:block;aspect-ratio:2/3;object-fit:cover;max-height:560px;background:var(--soft)}
+/* Foto do topo: horizontal (4:3), sem texto. A imagem do pin, com texto, não vai na página. */
+.hero-img{width:100%;height:auto;border-radius:18px;display:block;aspect-ratio:4/3;object-fit:cover;object-position:center;background:var(--soft)}
 h2{font-size:26px;line-height:1.3;font-weight:800;margin:44px 0 12px}
 p{margin:0 0 18px}
 ul.lista{padding-left:22px;margin:0 0 18px}
