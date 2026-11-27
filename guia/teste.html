@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Teste do perfil de sono: descubra o seu em 60 segundos</title>
+<meta name="description" content="Responda 7 perguntas rápidas e descubra seu perfil de sono: mente em alerta, sono fragmentado ou cansaço acumulado.">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/guia/estilo.css">
+<style>
+  .quiz{min-height:calc(100vh - 70px);display:flex;align-items:flex-start;justify-content:center;padding-top:28px;padding-bottom:48px}
+  .tela{display:none;width:100%}
+  .tela.ativa{display:block}
+  .intro{text-align:center;padding-top:20px}
+  .intro h1{font-size:32px;margin:16px 0 12px}
+  .intro .lead{margin-bottom:28px}
+  .selos{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--muted);margin-top:16px}
+  .progresso{display:flex;justify-content:space-between;font-size:13px;font-weight:700;color:var(--muted);letter-spacing:.04em;margin-bottom:8px}
+  .barra{height:6px;background:var(--line);border-radius:99px;overflow:hidden;margin-bottom:26px}
+  .barra span{display:block;height:100%;background:var(--sage);border-radius:99px;transition:width .4s}
+  .pergunta h2{margin:0 0 20px;font-size:24px}
+  .opcao{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:16px 18px;margin-bottom:12px;font:inherit;font-size:17px;font-weight:600;color:var(--text);cursor:pointer;transition:border-color .15s,background .15s}
+  .opcao:hover{border-color:#C9D7CD}
+  .opcao .bola{flex:0 0 22px;height:22px;border-radius:50%;border:2px solid #C9C2B5;display:flex;align-items:center;justify-content:center}
+  .opcao.marcada{border-color:var(--sage);background:#F1F5F2}
+  .opcao.marcada .bola{border-color:var(--sage)}
+  .opcao.marcada .bola::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--sage)}
+  .feedback{margin-top:8px;min-height:52px;font-size:15px;color:var(--sage-dark);background:#EEF3EF;border-radius:12px;padding:12px 14px;opacity:0;transition:opacity .25s}
+  .feedback.visivel{opacity:1}
+  .montando{text-align:center;padding-top:60px}
+  .spinner{width:44px;height:44px;border-radius:50%;border:4px solid var(--line);border-top-color:var(--sage);margin:0 auto 20px;animation:gira 1s linear infinite}
+  @keyframes gira{to{transform:rotate(360deg)}}
+  .captura{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:28px 22px}
+  .captura .ok{display:inline-block;background:#EEF3EF;color:var(--sage-dark);font-weight:800;font-size:13px;letter-spacing:.06em;text-transform:uppercase;padding:6px 12px;border-radius:99px}
+  .captura h2{margin:14px 0 10px;font-size:24px}
+  .captura p{color:var(--muted)}
+  .campo{display:block;width:100%;font:inherit;font-size:17px;padding:15px 16px;border:2px solid var(--line);border-radius:14px;margin-bottom:12px;background:#fff;color:var(--text)}
+  .campo:focus{outline:none;border-color:var(--sage)}
+  .erro{color:#A4442F;font-size:14px;margin:-4px 0 10px;display:none}
+  .btn[disabled]{opacity:.6;cursor:wait}
+  button.btn{border:0;cursor:pointer;font-family:inherit}
+  .consentimento{font-size:13px;color:var(--muted);margin-top:12px;text-align:center}
+  .pular{display:block;margin:18px auto 0;background:none;border:0;font:inherit;font-size:14px;color:var(--muted);text-decoration:underline;cursor:pointer}
+  .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+</style>
+</head>
+<body data-tema="teste">
+
+<header class="top"><div class="wrap">
+  <a class="brand" href="/guia/desligar-a-mente">CONTROLE O SONO</a>
+</div></header>
+
+<main class="wrap quiz">
+
+  <!-- INTRO -->
+  <section class="tela intro ativa" id="tela-intro">
+    <span class="tag">Teste gratuito · 60 segundos</span>
+    <h1 id="intro-titulo">Descubra seu perfil de sono</h1>
+    <p class="lead" id="intro-sub">Responda 7 perguntas rápidas e descubra o que mais está atrapalhando o seu descanso, e por onde começar.</p>
+    <button class="btn" id="btn-comecar" type="button">Começar o teste →</button>
+    <div class="selos"><span>✓ 7 perguntas</span><span>✓ Resultado na hora</span><span>✓ Gratuito</span></div>
+  </section>
+
+  <!-- PERGUNTAS -->
+  <section class="tela pergunta" id="tela-pergunta">
+    <div class="progresso"><span id="p-num">Pergunta 1 de 7</span><span id="p-pct">14%</span></div>
+    <div class="barra"><span id="p-barra" style="width:14%"></span></div>
+    <h2 id="p-titulo"></h2>
+    <div id="p-opcoes"></div>
+    <div class="feedback" id="p-feedback"></div>
+  </section>
+
+  <!-- MONTANDO -->
+  <section class="tela montando" id="tela-montando">
+    <div class="spinner"></div>
+    <h2 style="margin:0 0 8px">Montando seu perfil de sono…</h2>
+    <p class="muted" style="color:var(--muted)">Cruzando suas respostas.</p>
+  </section>
+
+  <!-- CAPTURA -->
+  <section class="tela" id="tela-captura">
+    <div class="captura">
+      <span class="ok">✓ Seu perfil está pronto</span>
+      <h2>Para onde enviamos o resultado completo?</h2>
+      <p>Junto com ele, você recebe grátis o guia <strong>Primeira Noite</strong>: a respiração de 2 minutos para desligar a mente antes de dormir.</p>
+      <form id="form-captura" novalidate>
+        <input class="campo" type="text" id="f-nome" name="nome" placeholder="Seu primeiro nome" autocomplete="given-name" maxlength="60">
+        <input class="campo" type="email" id="f-email" name="email" placeholder="Seu melhor e-mail" autocomplete="email" maxlength="120" required>
+        <div class="erro" id="f-erro">Confira o e-mail: parece que falta alguma coisa.</div>
+        <div class="hp" aria-hidden="true"><label>Site <input type="text" id="f-site" tabindex="-1" autocomplete="off"></label></div>
+        <button class="btn" id="f-enviar" type="submit">Ver meu resultado →</button>
+      </form>
+      <div class="consentimento">Ao continuar, você recebe o guia e dicas de sono por e-mail. Sem spam, e você pode sair da lista quando quiser.</div>
+      <button class="pular" id="btn-pular" type="button">Prefiro ver só o resultado resumido</button>
+    </div>
+  </section>
+
+</main>
+
+<script>
+  // O endereço do Apps Script fica em /guia/guia.js (CS_SCRIPT_URL), num lugar só.
+  var params = new URLSearchParams(window.location.search);
+  var tema = params.get('tema') || 'direto';
+  document.body.setAttribute('data-tema', tema);
+
+  // Abertura adaptada ao tema de onde a pessoa veio
+  var intros = {
+    'acordar-cansada': ['Você acorda cansada mesmo dormindo 8 horas?', 'Responda 7 perguntas rápidas e descubra o que está deixando seu sono sem recarregar, e por onde começar.'],
+    'desligar-a-mente': ['Sua mente acelera quando você deita?', 'Responda 7 perguntas rápidas e descubra seu perfil de sono, e o que mais ajuda no seu caso.'],
+    'acordar-de-madrugada': ['Você acorda de madrugada e não dorme mais?', 'Responda 7 perguntas rápidas e descubra por que seu sono está sendo interrompido, e por onde começar.'],
+    'respiracao-para-dormir': ['Qual respiração combina com o seu sono?', 'Responda 7 perguntas rápidas e descubra seu perfil de sono, e qual prática faz mais sentido para você.'],
+    'ansiedade-antes-de-dormir': ['A ansiedade aparece na hora de dormir?', 'Responda 7 perguntas rápidas e descubra como ela está afetando o seu sono, e por onde começar.'],
+    'coracao-acelerado-ao-deitar': ['Seu corpo fica em alerta na hora de deitar?', 'Responda 7 perguntas rápidas e descubra seu perfil de sono, e o que ajuda a desacelerar.']
+  };
+  if (intros[tema]) {
+    document.getElementById('intro-titulo').textContent = intros[tema][0];
+    document.getElementById('intro-sub').textContent = intros[tema][1];
+  }
+
+  // C = mente em alerta · M = sono fragmentado · A = cansaço acumulado · N = sem pontuação
+  var perguntas = [
+    { t: 'Na maioria das noites, o que acontece quando você deita?', o: [
+      ['Demoro para pegar no sono porque a cabeça não para', 'C', 2],
+      ['Pego no sono, mas acordo no meio da noite', 'M', 2],
+      ['Durmo rápido, mas acordo como se não tivesse dormido', 'A', 2] ] },
+    { t: 'Como costumam ser as suas manhãs?', o: [
+      ['Acordo antes do despertador e a cabeça já está a mil', 'C', 2],
+      ['Acordo quebrada, como se a noite tivesse sido picada', 'M', 2],
+      ['Acordo pesada e só funciono depois do café', 'A', 2] ] },
+    { t: 'O que passa pela sua cabeça quando você está na cama?', o: [
+      ['Problemas, conversas e tarefas de amanhã', 'C', 2],
+      ['Fico calculando quantas horas ainda dá para dormir', 'M', 2],
+      ['Nada demais, só estou exausta', 'A', 2] ] },
+    { t: 'E de madrugada, por volta das 3h?', o: [
+      ['Às vezes acordo com o pensamento já ligado', 'C', 1],
+      ['Costumo acordar e demoro muito para voltar a dormir', 'M', 2],
+      ['Durmo direto, mas parece um sono leve', 'A', 1] ] },
+    { t: 'Como você se sente durante o dia?', o: [
+      ['Tensa e irritada com facilidade', 'C', 2],
+      ['Cansada em ondas, com sono nas horas erradas', 'M', 1],
+      ['Sem energia, empurrando o dia com café', 'A', 2] ] },
+    { t: 'O que você já tentou para dormir melhor?', o: [
+      ['Chá, meditação, desligar as telas… e nada resolveu', 'C', 1],
+      ['Remédio ou melatonina', 'M', 1],
+      ['Ainda não tentei nada específico', 'A', 1] ] },
+    { t: 'Se existisse uma prática de poucos minutos para fazer já deitada, sem remédio, você tentaria?', o: [
+      ['Sim, hoje mesmo', 'N', 0],
+      ['Sim, quero entender como funciona', 'N', 0] ] }
+  ];
+
+  var frases = {
+    C: ['Muita gente com a mente acelerada à noite responde exatamente assim.', 'Isso é típico de um corpo que ainda está no modo alerta.', 'Faz sentido: o silêncio da noite deixa os pensamentos mais altos.'],
+    M: ['Despertares de madrugada são mais comuns do que parece.', 'Anotado: seu sono parece estar sendo interrompido.', 'Isso costuma pesar mais do que o total de horas dormidas.'],
+    A: ['Dormir e não recarregar é um padrão bem comum.', 'Anotado: o cansaço parece estar se acumulando.', 'Isso ajuda a explicar por que o café virou obrigação.'],
+    N: ['Ótimo. Seu perfil está quase pronto.']
+  };
+
+  var atual = 0, pontos = { C: 0, M: 0, A: 0 }, respostas = [], travado = false;
+
+  function mostrar(id) {
+    document.querySelectorAll('.tela').forEach(function (s) { s.classList.remove('ativa'); });
+    document.getElementById(id).classList.add('ativa');
+    window.scrollTo(0, 0);
+  }
+
+  function renderizar() {
+    var q = perguntas[atual], pct = Math.round(((atual + 1) / perguntas.length) * 100);
+    document.getElementById('p-num').textContent = 'Pergunta ' + (atual + 1) + ' de ' + perguntas.length;
+    document.getElementById('p-pct').textContent = pct + '%';
+    document.getElementById('p-barra').style.width = pct + '%';
+    document.getElementById('p-titulo').textContent = q.t;
+    var fb = document.getElementById('p-feedback');
+    fb.classList.remove('visivel'); fb.textContent = '';
+    var box = document.getElementById('p-opcoes'); box.innerHTML = '';
+    q.o.forEach(function (op, i) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'opcao';
+      b.innerHTML = '<span class="bola"></span><span></span>';
+      b.lastChild.textContent = op[0];
+      b.addEventListener('click', function () { escolher(i, b); });
+      box.appendChild(b);
+    });
+    travado = false;
+  }
+
+  function escolher(i, botao) {
+    if (travado) return; travado = true;
+    var op = perguntas[atual].o[i];
+    botao.classList.add('marcada');
+    if (op[1] !== 'N') pontos[op[1]] += op[2];
+    respostas.push(atual + 1 + ':' + op[1]);
+    var lista = frases[op[1]], fb = document.getElementById('p-feedback');
+    fb.textContent = lista[Math.floor(Math.random() * lista.length)];
+    fb.classList.add('visivel');
+    setTimeout(function () {
+      atual++;
+      if (atual < perguntas.length) renderizar();
+      else { mostrar('tela-montando'); setTimeout(function () { mostrar('tela-captura'); }, 1800); }
+    }, 1300);
+  }
+
+  function perfilFinal() {
+    // Em caso de empate: mente em alerta > sono fragmentado > cansaço acumulado
+    if (pontos.C >= pontos.M && pontos.C >= pontos.A) return 'alerta';
+    if (pontos.M >= pontos.A) return 'fragmentado';
+    return 'acumulado';
+  }
+
+  function irParaResultado(enviou) {
+    var p = new URLSearchParams();
+    p.set('perfil', perfilFinal());
+    p.set('tema', tema);
+    params.forEach(function (v, k) { if (k.indexOf('utm_') === 0) p.set(k, v); });
+    try { sessionStorage.setItem('cs_enviado', enviou ? '1' : '0'); } catch (e) {}
+    window.location.href = '/guia/resultado?' + p.toString();
+  }
+
+  document.getElementById('btn-comecar').addEventListener('click', function () {
+    if (typeof pintrk === 'function') pintrk('track', 'custom', { event_id: 'quiz-inicio-' + tema });
+    mostrar('tela-pergunta'); renderizar();
+  });
+
+  document.getElementById('btn-pular').addEventListener('click', function () {
+    if (typeof pintrk === 'function') pintrk('track', 'custom', { event_id: 'quiz-pulou-email' });
+    irParaResultado(false);
+  });
+
+  document.getElementById('form-captura').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var nome = document.getElementById('f-nome').value.trim();
+    var email = document.getElementById('f-email').value.trim();
+    var erro = document.getElementById('f-erro');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { erro.style.display = 'block'; return; }
+    erro.style.display = 'none';
+    var botao = document.getElementById('f-enviar');
+    botao.disabled = true; botao.textContent = 'Enviando…';
+    try { sessionStorage.setItem('cs_nome', nome); } catch (e) {}
+
+    var dados = {
+      nome: nome, email: email, tema: tema, perfil: perfilFinal(), respostas: respostas.join(' '),
+      utm_source: params.get('utm_source') || '', utm_medium: params.get('utm_medium') || '',
+      utm_campaign: params.get('utm_campaign') || '', utm_content: params.get('utm_content') || '',
+      site: document.getElementById('f-site').value
+    };
+    if (typeof pintrk === 'function') pintrk('track', 'lead', { lead_type: 'quiz-' + tema });
+
+    var url = window.CS_SCRIPT_URL;
+    if (!url) { irParaResultado(false); return; }
+    var terminou = false;
+    function seguir() { if (!terminou) { terminou = true; irParaResultado(true); } }
+    fetch(url, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(dados) })
+      .then(seguir).catch(seguir);
+    setTimeout(seguir, 6000); // não deixa a pessoa presa se a rede estiver lenta
+  });
+</script>
+<script src="/guia/guia.js"></script>
+</body>
+</html>

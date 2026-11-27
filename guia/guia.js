@@ -1,10 +1,16 @@
 /* Script compartilhado das páginas /guia/ (Pinterest)
+   - Guarda o endereço do quiz e do Apps Script (um lugar só)
    - Carrega a tag do Pinterest
    - Leva os botões .js-quiz para o quiz com as UTMs e o tema da página
    - Esconde a imagem do topo se ela ainda não existir */
+
+// Endereço do Apps Script publicado (App da Web), terminando em /exec.
+// Enquanto estiver vazio, o quiz funciona, mas não salva na planilha nem envia e-mail.
+window.CS_SCRIPT_URL = '';
+
 (function () {
-  // Endereço do quiz. Quando o quiz novo estiver no ar, troque para '/guia/teste'.
-  var QUIZ_PATH = '/';
+  // Endereço do quiz do Pinterest
+  var QUIZ_PATH = '/guia/teste';
 
   var tema = document.body.getAttribute('data-tema') || '';
 

@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Seu perfil de sono</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/guia/estilo.css">
+<style>
+  .res-topo{padding:34px 0 6px}
+  .perfil-nome{display:inline-block;margin-top:8px;font-size:15px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#fff;background:var(--sage);padding:7px 14px;border-radius:99px}
+  .enviado{background:#EEF3EF;border:1px solid #D5E2D8;border-radius:16px;padding:16px 18px;margin:22px 0;font-size:16px}
+  .enviado strong{color:var(--sage-dark)}
+  .receber{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 20px;margin:28px 0}
+  .receber h3{margin:0 0 8px;font-size:20px}
+  .receber p{color:var(--muted);font-size:16px}
+  .campo{display:block;width:100%;font:inherit;font-size:17px;padding:14px 16px;border:2px solid var(--line);border-radius:14px;margin-bottom:10px;background:#fff;color:var(--text)}
+  .campo:focus{outline:none;border-color:var(--sage)}
+  button.btn{border:0;cursor:pointer;font-family:inherit}
+  .btn[disabled]{opacity:.6;cursor:wait}
+  .erro{color:#A4442F;font-size:14px;margin:-2px 0 10px;display:none}
+  .ok-msg{display:none;color:var(--sage-dark);font-weight:700}
+  .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+  .pequeno{font-size:13px;color:var(--muted);text-align:center;margin-top:10px}
+</style>
+</head>
+<body data-tema="resultado">
+
+<header class="top"><div class="wrap">
+  <a class="brand" href="/guia/desligar-a-mente">CONTROLE O SONO</a>
+</div></header>
+
+<main class="wrap">
+  <section class="res-topo">
+    <span class="tag">Seu resultado</span>
+    <h1 id="r-titulo">Seu perfil de sono</h1>
+    <span class="perfil-nome" id="r-perfil"></span>
+  </section>
+
+  <div class="enviado" id="r-enviado" style="display:none">
+    <strong>✓ Enviamos o guia Primeira Noite para o seu e-mail.</strong> Se não aparecer em alguns minutos, confira a caixa de spam ou a aba Promoções.
+  </div>
+
+  <p class="lead" id="r-resumo" style="margin-top:22px"></p>
+
+  <h2>O que isso significa</h2>
+  <p id="r-explica"></p>
+
+  <article class="sinal">
+    <div class="num">Para fazer hoje à noite</div>
+    <h3 id="r-dica-titulo"></h3>
+    <p id="r-dica"></p>
+    <div class="dica"><strong>Se sentir tontura</strong> ou formigamento durante qualquer respiração, pare e volte a respirar normalmente.</div>
+  </article>
+
+  <!-- Para quem pulou o e-mail -->
+  <section class="receber" id="r-receber" style="display:none">
+    <h3>Quer o passo a passo completo?</h3>
+    <p>Receba grátis o guia <strong>Primeira Noite</strong>, com a respiração de 2 minutos e o roteiro para usar hoje à noite.</p>
+    <form id="form-receber" novalidate>
+      <input class="campo" type="text" id="g-nome" placeholder="Seu primeiro nome" autocomplete="given-name" maxlength="60">
+      <input class="campo" type="email" id="g-email" placeholder="Seu melhor e-mail" autocomplete="email" maxlength="120">
+      <div class="erro" id="g-erro">Confira o e-mail: parece que falta alguma coisa.</div>
+      <div class="hp" aria-hidden="true"><label>Site <input type="text" id="g-site" tabindex="-1" autocomplete="off"></label></div>
+      <button class="btn" id="g-enviar" type="submit">Quero o guia grátis</button>
+      <div class="ok-msg" id="g-ok">✓ Pronto! Confira seu e-mail em alguns minutos (e a caixa de spam).</div>
+    </form>
+    <div class="pequeno">Você recebe o guia e dicas de sono por e-mail. Pode sair da lista quando quiser.</div>
+  </section>
+
+  <section class="cta-box">
+    <h2 id="r-cta-titulo">O próximo passo</h2>
+    <p id="r-cta-texto"></p>
+    <a class="btn" id="r-cta" href="/vendas.html">Conhecer o Protocolo de Resgate →</a>
+    <div class="btn-note">Pagamento único · acesso pelo celular · 7 dias de garantia</div>
+  </section>
+
+  <p class="aviso"><strong>Importante:</strong> este resultado é uma orientação educativa baseada nas suas respostas, não um diagnóstico. Se a dificuldade para dormir dura semanas, se você ronca alto, se alguém já notou pausas na sua respiração durante o sono, ou se sente muito sono durante o dia, procure um médico.</p>
+</main>
+
+<footer>© 2026 Controle o Sono · Conteúdo educativo</footer>
+
+<script>
+  var params = new URLSearchParams(window.location.search);
+  var perfil = params.get('perfil');
+  var tema = params.get('tema') || 'direto';
+
+  var perfis = {
+    alerta: {
+      nome: 'Mente em alerta', vendas: 'alto',
+      titulo: 'Seu corpo está cansado, mas a mente continua ligada',
+      resumo: 'Pelas suas respostas, o que mais atrapalha o seu sono é uma mente que não desliga: na hora de deitar, no meio da noite ou logo ao acordar.',
+      explica: 'Depois de dias corridos, o corpo pode continuar no "modo alerta" mesmo quando você já está na cama. A respiração fica curta, os músculos tensos e os pensamentos aproveitam o silêncio para disparar. Por isso, tentar dormir com mais força costuma piorar. O que mais ajuda no seu caso é desacelerar o corpo antes de deitar, para que o sono possa chegar sozinho.',
+      dicaTitulo: 'Respire mais devagar do que pensa',
+      dica: 'Já deitada, coloque uma mão na barriga. Inspire pelo nariz contando até 4 e solte o ar devagar contando até 6. Faça por 2 minutos. Se um pensamento aparecer, não brigue com ele: só volte a contar.',
+      cta: 'O Protocolo de Resgate reúne as respirações para cada momento (antes de deitar, na madrugada e nos dias de estresse) e os ajustes de rotina que ajudam a mente a sair do modo alerta.'
+    },
+    fragmentado: {
+      nome: 'Sono fragmentado', vendas: 'moderado',
+      titulo: 'Seu sono está sendo interrompido',
+      resumo: 'Pelas suas respostas, o que mais pesa no seu descanso são os despertares no meio da noite e a dificuldade de voltar a dormir.',
+      explica: 'Acordar rapidamente entre um ciclo de sono e outro é normal. O problema começa quando, nesse despertar, a mente "pega no tranco": você olha o relógio, faz a conta das horas e o corpo entra em alerta. Assim, mesmo dormindo várias horas, a noite fica picada e você acorda sem energia.',
+      dicaTitulo: 'Esconda o relógio esta noite',
+      dica: 'Vire o relógio e deixe o celular longe da cama. Se acordar de madrugada, não confira a hora: deite de barriga para cima, inspire contando até 4 e solte contando até 6, por 2 ou 3 minutos.',
+      cta: 'O Protocolo de Resgate tem uma técnica específica para a madrugada, além das práticas para a hora de deitar e dos ajustes de rotina que ajudam o sono a ficar contínuo.'
+    },
+    acumulado: {
+      nome: 'Cansaço acumulado', vendas: 'baixo',
+      titulo: 'Você dorme, mas o sono não está recarregando',
+      resumo: 'Pelas suas respostas, você até consegue dormir, mas acorda como se não tivesse descansado, e o cansaço vai se acumulando ao longo dos dias.',
+      explica: 'Quando o corpo chega à cama ainda tenso e acelerado, o sono pode até vir, mas fica mais leve. Some a isso o café da tarde, as telas até tarde e a cobrança de "precisar dormir 8 horas", e o resultado é acordar pesada, empurrar o dia com cafeína e repetir o ciclo à noite.',
+      dicaTitulo: 'Faça a transição antes de deitar',
+      dica: 'Hoje, faça do almoço o horário limite do café. À noite, diminua as luzes da casa uma hora antes de deitar e, já na cama, respire contando 4 para entrar e 6 para sair, por 2 minutos.',
+      cta: 'O Protocolo de Resgate reúne as respirações para cada momento e os ajustes de rotina e de ambiente que ajudam o sono a voltar a recarregar.'
+    }
+  };
+
+  var p = perfis[perfil] || perfis.alerta;
+  document.title = 'Seu perfil de sono: ' + p.nome;
+  var nome = '';
+  try { nome = sessionStorage.getItem('cs_nome') || ''; } catch (e) {}
+  document.getElementById('r-titulo').textContent = (nome ? nome.split(' ')[0] + ', ' + p.titulo.charAt(0).toLowerCase() + p.titulo.slice(1) : p.titulo);
+  document.getElementById('r-perfil').textContent = 'Perfil: ' + p.nome;
+  document.getElementById('r-resumo').textContent = p.resumo;
+  document.getElementById('r-explica').textContent = p.explica;
+  document.getElementById('r-dica-titulo').textContent = p.dicaTitulo;
+  document.getElementById('r-dica').textContent = p.dica;
+  document.getElementById('r-cta-texto').textContent = p.cta;
+
+  var enviado = false;
+  try { enviado = sessionStorage.getItem('cs_enviado') === '1'; } catch (e) {}
+  document.getElementById(enviado ? 'r-enviado' : 'r-receber').style.display = 'block';
+
+  // Botão da oferta: página de vendas atual, com o perfil e as UTMs
+  var v = new URLSearchParams();
+  v.set('perfil', p.vendas);
+  params.forEach(function (val, k) { if (k.indexOf('utm_') === 0) v.set(k, val); });
+  if (!v.has('utm_source')) v.set('utm_source', 'pinterest');
+  var cta = document.getElementById('r-cta');
+  cta.href = '/vendas.html?' + v.toString();
+  cta.addEventListener('click', function () {
+    if (typeof pintrk === 'function') pintrk('track', 'custom', { event_id: 'resultado-oferta-' + perfil });
+  });
+
+  // Formulário para quem pulou o e-mail no quiz
+  document.getElementById('form-receber').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var email = document.getElementById('g-email').value.trim();
+    var erro = document.getElementById('g-erro');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { erro.style.display = 'block'; return; }
+    erro.style.display = 'none';
+    var botao = document.getElementById('g-enviar');
+    botao.disabled = true; botao.textContent = 'Enviando…';
+    var dados = {
+      nome: document.getElementById('g-nome').value.trim(), email: email, tema: tema, perfil: perfil || 'alerta',
+      respostas: 'resultado', utm_source: params.get('utm_source') || '', utm_medium: params.get('utm_medium') || '',
+      utm_campaign: params.get('utm_campaign') || '', utm_content: params.get('utm_content') || '',
+      site: document.getElementById('g-site').value
+    };
+    if (typeof pintrk === 'function') pintrk('track', 'lead', { lead_type: 'resultado-' + tema });
+    function pronto() { botao.style.display = 'none'; document.getElementById('g-ok').style.display = 'block'; }
+    if (!window.CS_SCRIPT_URL) { pronto(); return; }
+    fetch(window.CS_SCRIPT_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(dados) })
+      .then(pronto).catch(pronto);
+  });
+</script>
+<script src="/guia/guia.js"></script>
+</body>
+</html>
