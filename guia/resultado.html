@@ -76,7 +76,7 @@
   <section class="cta-box">
     <h2 id="r-cta-titulo">O próximo passo</h2>
     <p id="r-cta-texto"></p>
-    <a class="btn" id="r-cta" href="/vendas.html">Conhecer o Protocolo de Resgate →</a>
+    <a class="btn" id="r-cta" href="/guia/oferta">Conhecer o Protocolo de Resgate →</a>
     <div class="btn-note">Pagamento único · acesso pelo celular · 7 dias de garantia</div>
   </section>
 
@@ -136,13 +136,13 @@
   try { enviado = sessionStorage.getItem('cs_enviado') === '1'; } catch (e) {}
   document.getElementById(enviado ? 'r-enviado' : 'r-receber').style.display = 'block';
 
-  // Botão da oferta: página de vendas atual, com o perfil e as UTMs
+  // Botão da oferta: página de oferta do funil Pinterest, com o perfil e as UTMs
   var v = new URLSearchParams();
-  v.set('perfil', p.vendas);
+  v.set('perfil', perfis[perfil] ? perfil : 'alerta');
   params.forEach(function (val, k) { if (k.indexOf('utm_') === 0) v.set(k, val); });
   if (!v.has('utm_source')) v.set('utm_source', 'pinterest');
   var cta = document.getElementById('r-cta');
-  cta.href = '/vendas.html?' + v.toString();
+  cta.href = '/guia/oferta?' + v.toString();
   cta.addEventListener('click', function () {
     if (typeof pintrk === 'function') pintrk('track', 'custom', { event_id: 'resultado-oferta-' + perfil });
   });

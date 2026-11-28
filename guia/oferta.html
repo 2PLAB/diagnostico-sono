@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Protocolo de Resgate · Controle o Sono</title>
+<meta name="description" content="Uma aula de 10 minutos e dois guias práticos para tirar o corpo do modo alerta e deixar o sono chegar. Com um caminho para cada perfil de sono.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Protocolo de Resgate · Controle o Sono">
+<meta property="og:description" content="Uma aula de 10 minutos e dois guias práticos para tirar o corpo do modo alerta e deixar o sono chegar.">
+<meta property="og:image" content="https://controleosono.com/guia/oferta-produto.jpg">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/guia/estilo.css">
+<style>
+  .of-hero{padding:30px 0 4px}
+  .of-hero h1{margin-top:14px}
+  .produto-img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:18px;display:block;background:var(--soft);margin:4px 0 18px}
+  .preco-linha{display:flex;align-items:baseline;justify-content:center;gap:8px;margin:2px 0 4px}
+  .preco{font-size:44px;font-weight:800;letter-spacing:-.02em;color:var(--text);line-height:1.1}
+  .preco-sub{font-size:15px;color:var(--muted)}
+  .selos{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:14px 0 0;padding:0;list-style:none}
+  .selos li{font-size:13px;font-weight:700;color:var(--sage-dark);background:#fff;border:1px solid var(--line);border-radius:99px;padding:6px 12px}
+  .btn.comprar{font-size:19px;padding:19px 20px;text-align:center}
+
+  .duo{display:flex;gap:10px;margin:18px 0}
+  .duo > div{flex:1;border-radius:16px;padding:16px 15px;font-size:15px;line-height:1.5}
+  .duo h3{margin:0 0 8px;font-size:17px}
+  .duo ul{margin:0;padding-left:18px}
+  .duo .on{background:#F6E6DF} .duo .on h3{color:#9A4F35}
+  .duo .off{background:#E6EEE8} .duo .off h3{color:var(--sage-dark)}
+
+  .item{display:flex;gap:16px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin:12px 0}
+  .item img{width:92px;height:auto;aspect-ratio:1000/1414;border-radius:10px;flex:0 0 92px;background:var(--soft)}
+  .item h3{margin:0 0 4px;font-size:18px;line-height:1.3}
+  .item .meta{font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--gold);margin-bottom:4px}
+  .item p{margin:0;font-size:15px;line-height:1.5;color:var(--muted)}
+
+  .perfis{margin:16px 0}
+  .perfil{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--line);border-radius:16px;padding:16px 18px;margin:10px 0;font-size:16px;line-height:1.55}
+  .perfil h3{margin:0;font-size:19px;color:var(--sage-dark)}
+  .perfil .sinal-p{font-size:14px;font-weight:700;color:var(--gold);margin:2px 0 8px}
+  .perfil p{margin:0 0 4px}
+  .perfil.seu{border-color:#CFDDD3;border-left-color:var(--sage);background:#F4F8F5}
+  .perfil .seu-tag{display:none;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:var(--sage);border-radius:99px;padding:3px 10px;margin-bottom:8px}
+  .perfil.seu .seu-tag{display:inline-block}
+
+  .noites{list-style:none;padding:0;margin:16px 0}
+  .noites li{display:flex;gap:14px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line);font-size:16px;line-height:1.5}
+  .noites li:last-child{border-bottom:0}
+  .noites b{flex:0 0 74px;color:var(--gold);font-size:13px;letter-spacing:.06em;text-transform:uppercase;padding-top:2px}
+
+  .pq{display:flex;gap:10px;margin:16px 0}
+  .pq > div{flex:1;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 15px;font-size:15px;line-height:1.5}
+  .pq h3{margin:0 0 8px;font-size:17px}
+  .pq ul{margin:0;padding-left:18px}
+  .pq li{margin-bottom:6px}
+
+  .garantia{display:flex;gap:14px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin:24px 0;font-size:16px;line-height:1.55}
+  .garantia .ico{flex:0 0 46px;height:46px;border-radius:50%;background:#E6EEE8;display:flex;align-items:center;justify-content:center;font-size:22px}
+  .garantia h3{margin:0 0 4px;font-size:18px}
+  .garantia p{margin:0;color:var(--muted)}
+
+  details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:0 18px;margin:10px 0}
+  summary{cursor:pointer;font-weight:800;font-size:16px;padding:16px 0;list-style:none;position:relative;padding-right:26px}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:'+';position:absolute;right:0;top:13px;font-size:22px;color:var(--sage)}
+  details[open] summary::after{content:'–'}
+  details p{font-size:16px;color:var(--muted);margin:0 0 16px}
+
+  .barra{position:fixed;left:0;right:0;bottom:0;background:rgba(251,248,243,.97);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:12px;justify-content:center;transform:translateY(110%);transition:transform .25s;z-index:10;box-shadow:0 -6px 20px rgba(43,42,40,.06)}
+  .barra.on{transform:none}
+  .barra .bp{font-weight:800;font-size:18px;white-space:nowrap}
+  .barra .bp span{display:block;font-size:12px;font-weight:600;color:var(--muted)}
+  .barra .btn{width:auto;flex:0 1 300px;padding:14px 18px;font-size:16px;text-align:center}
+  body{padding-bottom:84px}
+
+  @media (max-width:480px){
+    .duo,.pq{flex-direction:column}
+    .preco{font-size:40px}
+    .item img{width:78px;flex-basis:78px}
+  }
+</style>
+</head>
+<body data-tema="oferta">
+
+<header class="top"><div class="wrap">
+  <a class="brand" href="/guia/desligar-a-mente">CONTROLE O SONO</a>
+  <a class="mini-cta js-comprar" href="#comprar">R$ 34,49</a>
+</div></header>
+
+<main class="wrap">
+
+  <!-- TOPO -->
+  <section class="of-hero">
+    <span class="tag" id="o-tag">Protocolo de Resgate</span>
+    <h1 id="o-titulo">Ensine o seu corpo a desligar na hora de dormir</h1>
+    <p class="lead" id="o-lead">Uma aula de 10 minutos e dois guias práticos para tirar o corpo do modo alerta e deixar o sono chegar sozinho, sem precisar "tentar" dormir.</p>
+  </section>
+
+  <img class="produto-img" src="/guia/oferta-produto.jpg" width="1000" height="750" alt="O Protocolo de Resgate aberto no tablet e no celular, na mesa de cabeceira">
+
+  <div class="cta-box" style="margin-top:0">
+    <div class="preco-linha"><span class="preco">R$ 34,49</span></div>
+    <div class="preco-sub">Pagamento único · acesso imediato</div>
+    <div style="height:18px"></div>
+    <a class="btn comprar js-comprar" href="#comprar">Quero começar hoje à noite</a>
+    <ul class="selos"><li>📱 Acesso pelo celular</li><li>🌙 Comece hoje à noite</li><li>✓ 7 dias de garantia</li></ul>
+  </div>
+
+  <!-- O PROBLEMA -->
+  <h2>Por que "tentar dormir" não funciona</h2>
+  <p>Você deita cansada, apaga a luz e a cabeça liga. Repassa o dia, pensa no amanhã, confere o relógio. Quanto mais força faz para dormir, mais acordada fica.</p>
+  <p><strong>Não é falta de força de vontade.</strong> Depois de dias corridos, o corpo pode continuar no modo alerta mesmo deitado na cama. E, nesse modo, para o cérebro ainda não é hora de dormir.</p>
+  <div class="duo">
+    <div class="on"><h3>Modo alerta</h3><ul><li>Respiração curta, no peito</li><li>Coração acelerado</li><li>Músculos tensos</li><li>Mente procurando problemas</li></ul></div>
+    <div class="off"><h3>Modo descanso</h3><ul><li>Respiração lenta, na barriga</li><li>Coração mais calmo</li><li>Corpo pesado</li><li>Sono chegando</li></ul></div>
+  </div>
+
+  <!-- O MECANISMO -->
+  <h2>O Botão de Desligar</h2>
+  <p>Você não consegue mandar o coração bater mais devagar. Mas consegue mudar a respiração, e ela funciona como uma porta de entrada para o resto do corpo.</p>
+  <p>Quando você solta o ar <strong>mais devagar do que puxa</strong>, aciona o "freio" natural do corpo, ligado ao nervo vago. Repetido noite após noite, esse ritmo vira um sinal que o corpo aprende a reconhecer: <strong>agora é hora de descansar</strong>.</p>
+  <div class="dica"><strong>Sem milagre e sem promessa de dormir em 5 minutos.</strong> É uma prática simples, de 2 a 5 minutos por noite, baseada no que a ciência do sono já sabe sobre respiração lenta e hábitos de sono.</div>
+
+  <!-- O QUE VOCÊ RECEBE -->
+  <h2>O que você recebe</h2>
+  <div class="item">
+    <img src="/guia/oferta-m1.jpg" width="400" height="566" alt="Capa da aula" loading="lazy">
+    <div><div class="meta">Aula em vídeo · 10 min</div><h3>O Botão de Desligar</h3><p>Por que a mente não desliga, como a respiração freia o corpo e as 3 respirações, uma para cada momento da noite.</p></div>
+  </div>
+  <div class="item">
+    <img src="/guia/oferta-m2.jpg" width="400" height="566" alt="Capa do guia O Botão de Desligar" loading="lazy">
+    <div><div class="meta">Guia em PDF · 13 páginas</div><h3>As 3 respirações</h3><p>O passo a passo de cada uma, o caminho para o seu perfil, o plano das 7 noites e um resumo para abrir de madrugada.</p></div>
+  </div>
+  <div class="item">
+    <img src="/guia/oferta-m3.jpg" width="400" height="566" alt="Capa do guia O Quarto e a Rotina" loading="lazy">
+    <div><div class="meta">Guia em PDF · 13 páginas</div><h3>O Quarto e a Rotina</h3><p>O mito das 8 horas, o quarto item por item, a rotina do dia e o que fazer quando o sono não vem.</p></div>
+  </div>
+
+  <!-- POR PERFIL -->
+  <h2 id="o-perfil-titulo">Um caminho para cada tipo de noite</h2>
+  <p id="o-perfil-intro">O Protocolo mostra por onde começar conforme o seu perfil de sono, o mesmo do teste.</p>
+  <div class="perfis">
+    <div class="perfil" data-p="alerta">
+      <span class="seu-tag">Seu perfil</span>
+      <h3>Mente em alerta</h3>
+      <div class="sinal-p">Deita cansada, mas a cabeça não desliga</div>
+      <p><strong>Seu foco:</strong> a respiração lenta pela barriga, todas as noites, já deitada.</p>
+      <p><strong>Depois:</strong> a técnica para parar de tentar dormir, que tira a pressão da hora de deitar.</p>
+    </div>
+    <div class="perfil" data-p="fragmentado">
+      <span class="seu-tag">Seu perfil</span>
+      <h3>Sono fragmentado</h3>
+      <div class="sinal-p">Acorda de madrugada e custa a voltar</div>
+      <p><strong>Seu foco:</strong> a respiração 4-7-8 para a madrugada, de olhos fechados e sem olhar o relógio.</p>
+      <p><strong>Depois:</strong> o que fazer quando o sono não volta e por que contar as horas deixa a noite pior.</p>
+    </div>
+    <div class="perfil" data-p="acumulado">
+      <span class="seu-tag">Seu perfil</span>
+      <h3>Cansaço acumulado</h3>
+      <div class="sinal-p">Dorme, mas acorda sem ter descansado</div>
+      <p><strong>Seu foco:</strong> descarregar a tensão do dia antes de ela ir para a cama, com a respiração quadrada.</p>
+      <p><strong>Depois:</strong> a rotina que começa de manhã e os ajustes no quarto, um por semana.</p>
+    </div>
+  </div>
+
+  <!-- 7 NOITES -->
+  <h2>Como são as primeiras noites</h2>
+  <p>Você não precisa mudar tudo de uma vez. O plano começa pequeno:</p>
+  <ul class="noites">
+    <li><b>Noite 1</b><span>2 minutos de respiração, já deitada. Só isso.</span></li>
+    <li><b>Noite 3</b><span>3 minutos, com o celular longe da cama.</span></li>
+    <li><b>Noite 4</b><span>Se acordar de madrugada, você já tem a técnica certa para voltar a dormir.</span></li>
+    <li><b>Noite 7</b><span>Até 5 minutos, e a comparação: como você está acordando em relação à primeira noite?</span></li>
+  </ul>
+
+  <!-- PARA QUEM -->
+  <h2>É para você?</h2>
+  <div class="pq">
+    <div><h3 style="color:var(--sage-dark)">É para você se…</h3><ul><li>a cabeça acelera na hora de deitar</li><li>acorda de madrugada e fica rolando na cama</li><li>quer algo prático, para fazer hoje à noite</li><li>prefere começar por hábitos antes de qualquer outra coisa</li></ul></div>
+    <div><h3 style="color:#9A4F35">Não é para você se…</h3><ul><li>espera dormir na primeira noite, sem praticar</li><li>ronca alto ou já notaram pausas na sua respiração dormindo (procure um médico)</li><li>quer um substituto para tratamento médico</li></ul></div>
+  </div>
+
+  <!-- OFERTA -->
+  <section class="cta-box" id="comprar">
+    <span class="tag">Protocolo de Resgate</span>
+    <h2 style="margin-top:14px">Comece hoje à noite</h2>
+    <ul class="lista" style="text-align:left;max-width:420px;margin:0 auto 18px;font-size:16px">
+      <li>Aula em vídeo <strong>O Botão de Desligar</strong> (10 min)</li>
+      <li>Guia <strong>As 3 respirações</strong> (PDF, 13 páginas)</li>
+      <li>Guia <strong>O Quarto e a Rotina</strong> (PDF, 13 páginas)</li>
+      <li>O caminho para o seu perfil e o plano das 7 noites</li>
+    </ul>
+    <div class="preco-linha"><span class="preco">R$ 34,49</span></div>
+    <div class="preco-sub">Pagamento único · acesso pelo celular</div>
+    <div style="height:18px"></div>
+    <a class="btn comprar js-comprar" href="#comprar">Quero começar hoje à noite</a>
+    <div class="btn-note">Pagamento seguro pela Lastlink</div>
+  </section>
+
+  <div class="garantia">
+    <div class="ico">✓</div>
+    <div><h3>7 dias de garantia</h3><p>Pratique por uma semana. Se não fizer sentido para você, peça o reembolso pela própria Lastlink dentro de 7 dias e receba o valor de volta.</p></div>
+  </div>
+
+  <!-- FAQ -->
+  <h2>Perguntas frequentes</h2>
+  <details><summary>Como recebo o acesso?</summary><p>Logo depois do pagamento, você recebe por e-mail o acesso à área de membros da Lastlink. A aula e os guias ficam lá, para ver no celular, no tablet ou no computador.</p></details>
+  <details><summary>Quanto tempo por dia vou precisar?</summary><p>De 2 a 5 minutos por noite, já deitada. A aula tem 10 minutos e os guias foram feitos para consultar aos poucos.</p></details>
+  <details><summary>Preciso de algum aplicativo?</summary><p>Não. Você só precisa do celular para abrir o material. As respirações são feitas contando, sem nenhum equipamento.</p></details>
+  <details><summary>Funciona para quem toma remédio para dormir?</summary><p>As práticas podem ser feitas junto com o seu tratamento, mas não substituem orientação médica. Não pare nem mude nenhum remédio por conta própria: converse com o seu médico.</p></details>
+  <details><summary>Em quanto tempo vou notar diferença?</summary><p>Cada pessoa é diferente. Muita gente sente o corpo mais calmo já nas primeiras práticas, mas o efeito cresce com a repetição. Por isso o plano é de 7 noites.</p></details>
+  <details><summary>E se eu não gostar?</summary><p>Você tem 7 dias de garantia. É só pedir o reembolso pela Lastlink dentro desse prazo.</p></details>
+
+  <p class="aviso"><strong>Importante:</strong> este é um material educativo e não substitui avaliação profissional. Se a dificuldade para dormir dura semanas, se você ronca alto, se alguém já notou pausas na sua respiração durante o sono, ou se sente muito sono durante o dia, procure um médico.</p>
+</main>
+
+<footer>© 2026 Controle o Sono · Conteúdo educativo</footer>
+
+<div class="barra" id="barra">
+  <div class="bp">R$ 34,49<span>pagamento único</span></div>
+  <a class="btn js-comprar" href="#comprar">Quero começar hoje</a>
+</div>
+
+<script>
+  (function () {
+    var CHECKOUT = 'https://lastlink.com/p/CDB7C9EA2/checkout-payment/';
+    var params = new URLSearchParams(window.location.search);
+    var perfil = params.get('perfil');
+
+    // Topo adaptado ao perfil do teste
+    var topo = {
+      alerta: { tag: 'Para o perfil Mente em alerta', titulo: 'Ensine o seu corpo a sair do modo alerta na hora de dormir',
+        lead: 'Uma aula de 10 minutos e dois guias práticos para a cabeça parar de acelerar quando você deita, sem precisar "tentar" dormir.' },
+      fragmentado: { tag: 'Para o perfil Sono fragmentado', titulo: 'Volte a dormir quando acordar de madrugada',
+        lead: 'Uma aula de 10 minutos e dois guias práticos, com uma técnica específica para a madrugada e os ajustes que ajudam o sono a ficar contínuo.' },
+      acumulado: { tag: 'Para o perfil Cansaço acumulado', titulo: 'Faça o seu sono voltar a recarregar',
+        lead: 'Uma aula de 10 minutos e dois guias práticos para o corpo chegar à cama já desacelerado e a noite render de verdade.' }
+    };
+    var t = topo[perfil];
+    if (t) {
+      document.getElementById('o-tag').textContent = t.tag;
+      document.getElementById('o-titulo').textContent = t.titulo;
+      document.getElementById('o-lead').textContent = t.lead;
+      document.getElementById('o-perfil-titulo').textContent = 'O seu caminho dentro do Protocolo';
+      document.getElementById('o-perfil-intro').textContent = 'O Protocolo mostra por onde começar em cada perfil. O seu está em destaque:';
+      var card = document.querySelector('.perfil[data-p="' + perfil + '"]');
+      if (card) { card.classList.add('seu'); card.parentNode.insertBefore(card, card.parentNode.firstChild); }
+    }
+
+    // Checkout com as UTMs (para saber que a venda veio do Pinterest)
+    var c = new URLSearchParams();
+    params.forEach(function (v, k) { if (k.indexOf('utm_') === 0) c.set(k, v); });
+    if (!c.has('utm_source')) c.set('utm_source', 'pinterest');
+    if (!c.has('utm_medium')) c.set('utm_medium', 'organico');
+    if (perfil && !c.has('utm_term')) c.set('utm_term', perfil);
+    var url = CHECKOUT + '?' + c.toString();
+    document.querySelectorAll('.js-comprar').forEach(function (a) {
+      a.href = url;
+      a.addEventListener('click', function () {
+        if (typeof pintrk === 'function') pintrk('track', 'addtocart', { value: 34.49, order_quantity: 1, currency: 'BRL', line_items: [{ product_name: 'Protocolo de Resgate', product_price: 34.49 }] });
+      });
+    });
+
+    // Barra fixa de compra: aparece depois do topo e some na seção de compra
+    var barra = document.getElementById('barra');
+    var heroBox = document.querySelector('.cta-box');
+    var oferta = document.getElementById('comprar');
+    function checar() {
+      var passouTopo = heroBox.getBoundingClientRect().bottom < 0;
+      var r = oferta.getBoundingClientRect();
+      var naOferta = r.top < window.innerHeight && r.bottom > 0;
+      barra.classList.toggle('on', passouTopo && !naOferta);
+    }
+    window.addEventListener('scroll', checar, { passive: true });
+    checar();
+  })();
+</script>
+<script src="/guia/guia.js"></script>
+</body>
+</html>
